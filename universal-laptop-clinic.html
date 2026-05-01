@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Laptop Clinic – Mirzapur, UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2d5a;
+    --blue: #1e4aad;
+    --red: #e02020;
+    --white: #ffffff;
+    --light: #f0f4ff;
+    --gold: #f5a623;
+    --text: #222;
+    --gray: #666;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Poppins',sans-serif; color:var(--text); background:#fff; overflow-x:hidden; }
+  
+  /* ===== HEADER ===== */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky; top:0; z-index:100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .top-bar {
+    background: var(--red);
+    text-align:center;
+    padding: 6px 20px;
+    font-size: 13px;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+  .top-bar a { color:white; text-decoration:none; font-weight:600; }
+  nav {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 24px;
+  }
+  .logo-area { display:flex; align-items:center; gap:12px; }
+  .logo-img {
+    width:52px; height:52px;
+    background: white;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    padding: 4px;
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+  .logo-img svg { width:40px; height:40px; }
+  .brand-name { color:white; }
+  .brand-name h1 { font-family:'Baloo 2',cursive; font-size:20px; line-height:1.1; font-weight:800; }
+  .brand-name p { font-size:11px; color:#adc4ff; letter-spacing:1px; text-transform:uppercase; }
+  .nav-links { display:flex; gap:6px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration:none;
+    font-size:13px;
+    padding: 7px 14px;
+    border-radius:6px;
+    transition: all 0.2s;
+    font-weight:500;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.15); color:white; }
+  .cta-call {
+    background: var(--gold);
+    color: var(--navy) !important;
+    font-weight:700 !important;
+    border-radius: 8px !important;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f1f45 50%, #1e3a7a 100%);
+    color:white;
+    padding: 60px 24px 80px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display:inline-block;
+    background: var(--red);
+    color:white;
+    font-size:12px;
+    padding: 5px 16px;
+    border-radius:20px;
+    margin-bottom:16px;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(224,32,32,0.4)} 50%{box-shadow:0 0 0 10px rgba(224,32,32,0)} }
+  .hero h2 {
+    font-family:'Baloo 2',cursive;
+    font-size: clamp(28px,5vw,52px);
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:16px;
+  }
+  .hero h2 span { color: var(--gold); }
+  .hero p.sub {
+    font-size: clamp(15px,2.5vw,18px);
+    color: rgba(255,255,255,0.8);
+    max-width:580px; margin:0 auto 32px;
+    line-height:1.7;
+  }
+  .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight:700; font-size:15px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(245,166,35,0.4);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(245,166,35,0.5); }
+  .btn-whatsapp {
+    background: #25d366;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight:700; font-size:15px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.35);
+  }
+  .btn-whatsapp:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(37,211,102,0.5); }
+  .hero-stats {
+    display:flex; gap:30px; justify-content:center; flex-wrap:wrap;
+    margin-top:48px;
+    padding-top:40px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat { text-align:center; }
+  .stat .num { font-family:'Baloo 2',cursive; font-size:32px; font-weight:800; color:var(--gold); line-height:1; }
+  .stat .lbl { font-size:12px; color:rgba(255,255,255,0.7); margin-top:4px; }
+
+  /* ===== MARQUEE ===== */
+  .ticker {
+    background: var(--blue);
+    color:white;
+    padding: 10px 0;
+    overflow:hidden;
+  }
+  .ticker-inner {
+    display:flex; gap:40px;
+    animation: scroll 20s linear infinite;
+    white-space:nowrap;
+  }
+  .ticker-inner span { font-size:14px; font-weight:500; padding: 0 10px; }
+  .ticker-inner span::before { content:'✅ '; }
+  @keyframes scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ===== SERVICES ===== */
+  section { padding: 60px 24px; }
+  .section-head { text-align:center; margin-bottom:40px; }
+  .section-head .tag {
+    display:inline-block;
+    background: var(--light);
+    color: var(--blue);
+    font-size:12px; font-weight:700;
+    padding: 5px 14px; border-radius:20px;
+    text-transform:uppercase; letter-spacing:1px;
+    margin-bottom:10px;
+  }
+  .section-head h2 {
+    font-family:'Baloo 2',cursive;
+    font-size: clamp(24px,4vw,38px);
+    font-weight:800; color:var(--navy);
+    line-height:1.2;
+  }
+  .section-head p { color:var(--gray); margin-top:10px; font-size:15px; }
+
+  .services-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px,1fr));
+    gap:20px; max-width:1100px; margin:0 auto;
+  }
+  .service-card {
+    background: white;
+    border: 2px solid #e8eef8;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align:center;
+    transition: all 0.25s;
+    cursor:default;
+    position:relative; overflow:hidden;
+  }
+  .service-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0;
+    height:4px;
+    background: var(--blue);
+    transform:scaleX(0);
+    transition: transform 0.3s;
+    transform-origin:left;
+  }
+  .service-card:hover { border-color:var(--blue); box-shadow:0 8px 30px rgba(30,74,173,0.12); transform:translateY(-4px); }
+  .service-card:hover::before { transform:scaleX(1); }
+  .service-icon { font-size:40px; margin-bottom:12px; }
+  .service-card h3 { font-family:'Baloo 2',cursive; font-size:17px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+  .service-card p { font-size:13px; color:var(--gray); line-height:1.6; }
+  .service-price {
+    display:inline-block;
+    background:var(--light);
+    color:var(--blue);
+    font-size:12px; font-weight:700;
+    padding:4px 12px; border-radius:20px;
+    margin-top:12px;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products-bg { background: var(--light); }
+  .products-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+    gap:20px; max-width:1100px; margin:0 auto;
+  }
+  .product-card {
+    background:white;
+    border-radius:16px;
+    padding:24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.25s;
+  }
+  .product-card:hover { transform:translateY(-4px); box-shadow: 0 12px 32px rgba(30,74,173,0.12); }
+  .product-tag {
+    display:inline-block;
+    font-size:11px; font-weight:700;
+    padding:3px 10px; border-radius:20px;
+    margin-bottom:12px;
+    text-transform:uppercase; letter-spacing:0.5px;
+  }
+  .tag-new { background:#e8f5e9; color:#2e7d32; }
+  .tag-used { background:#fff3e0; color:#e65100; }
+  .tag-sale { background:#fce4ec; color:#c62828; }
+  .product-icon { font-size:48px; margin:8px 0 14px; text-align:center; }
+  .product-card h3 { font-family:'Baloo 2',cursive; font-size:18px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+  .product-card p { font-size:13px; color:var(--gray); line-height:1.7; margin-bottom:16px; }
+  .product-footer { display:flex; align-items:center; justify-content:space-between; }
+  .price-tag { font-family:'Baloo 2',cursive; font-size:20px; font-weight:800; color:var(--red); }
+  .price-tag small { font-size:12px; font-weight:400; color:var(--gray); display:block; }
+  .btn-enquire {
+    background:var(--navy);
+    color:white;
+    padding:8px 16px;
+    border-radius:8px;
+    font-size:13px; font-weight:600;
+    text-decoration:none;
+    transition:background 0.2s;
+  }
+  .btn-enquire:hover { background:var(--blue); }
+
+  /* ===== WHY US ===== */
+  .why-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap:20px; max-width:900px; margin:0 auto;
+  }
+  .why-card {
+    text-align:center; padding:30px 20px;
+    background:white;
+    border-radius:16px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.06);
+  }
+  .why-card .icon { font-size:42px; margin-bottom:12px; }
+  .why-card h3 { font-family:'Baloo 2',cursive; font-size:17px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+  .why-card p { font-size:13px; color:var(--gray); line-height:1.6; }
+
+  /* ===== CONTACT ===== */
+  .contact-bg { background: var(--navy); color:white; }
+  .contact-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:40px; max-width:1000px; margin:0 auto;
+    align-items:start;
+  }
+  @media(max-width:700px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-info h2 { font-family:'Baloo 2',cursive; font-size:30px; font-weight:800; margin-bottom:20px; color:var(--gold); }
+  .contact-item {
+    display:flex; align-items:flex-start; gap:14px;
+    margin-bottom:20px;
+  }
+  .contact-item .ci { font-size:28px; flex-shrink:0; margin-top:2px; }
+  .contact-item h4 { font-size:13px; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
+  .contact-item p, .contact-item a { font-size:16px; color:white; text-decoration:none; font-weight:500; line-height:1.5; }
+  .contact-item a:hover { color:var(--gold); }
+  .wa-big {
+    display:flex; align-items:center; gap:10px;
+    background:#25d366;
+    color:white;
+    padding:14px 22px;
+    border-radius:12px;
+    font-size:16px; font-weight:700;
+    text-decoration:none;
+    margin-top:24px;
+    transition: box-shadow 0.2s;
+    box-shadow:0 6px 20px rgba(37,211,102,0.35);
+  }
+  .wa-big:hover { box-shadow:0 10px 28px rgba(37,211,102,0.5); }
+  .call-big {
+    display:flex; align-items:center; gap:10px;
+    background:var(--gold);
+    color:var(--navy);
+    padding:14px 22px;
+    border-radius:12px;
+    font-size:16px; font-weight:700;
+    text-decoration:none;
+    margin-top:14px;
+    transition: box-shadow 0.2s;
+    box-shadow:0 6px 20px rgba(245,166,35,0.35);
+  }
+
+  /* ===== MAP ===== */
+  .map-container {
+    border-radius:16px; overflow:hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    height:300px;
+  }
+  .map-container iframe { width:100%; height:100%; border:0; }
+
+  /* ===== QR SECTION ===== */
+  .qr-section {
+    background: var(--light);
+    padding: 60px 24px;
+    text-align:center;
+  }
+  .qr-cards { display:flex; gap:30px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+  .qr-card {
+    background:white;
+    border-radius:16px;
+    padding:28px 32px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    min-width:200px;
+  }
+  .qr-card h3 { font-family:'Baloo 2',cursive; font-size:16px; font-weight:700; color:var(--navy); margin-bottom:16px; }
+  .qr-placeholder {
+    width:140px; height:140px; margin:0 auto;
+    background: var(--navy);
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:6px;
+    color:white;
+    font-size:12px; font-weight:500;
+    text-align:center; padding:10px;
+    position:relative;
+    overflow:hidden;
+  }
+  /* Simulated QR pattern */
+  .qr-placeholder svg { width:100px; height:100px; }
+  .qr-card p { font-size:12px; color:var(--gray); margin-top:12px; }
+
+  /* ===== GALLERY ===== */
+  .gallery-bg { background: #0c1828; }
+  .gallery-bg .section-head h2 { color: white; }
+  .gallery-bg .section-head .tag { background: rgba(255,255,255,0.1); color: #adc4ff; }
+  .gallery-bg .section-head p { color: rgba(255,255,255,0.6); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  @media(max-width:600px){ .gallery-grid { grid-template-columns: 1fr 1fr; } }
+  .gallery-item {
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/5;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    transition: transform 0.25s;
+  }
+  .gallery-item:hover { transform: scale(1.03); }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    padding: 20px 12px 12px;
+  }
+  .gallery-caption span {
+    color: white; font-size: 13px; font-weight: 600;
+    font-family: 'Baloo 2', cursive;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+    gap:20px; max-width:1000px; margin:0 auto;
+  }
+  .review-card {
+    background:white;
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.07);
+    border-left:4px solid var(--gold);
+  }
+  .stars { color:var(--gold); font-size:18px; margin-bottom:10px; }
+  .review-card p { font-size:14px; color:var(--gray); line-height:1.7; margin-bottom:14px; }
+  .reviewer { display:flex; align-items:center; gap:10px; }
+  .avatar {
+    width:38px; height:38px; border-radius:50%;
+    background:var(--navy); color:white;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+  }
+  .reviewer h4 { font-size:14px; font-weight:600; color:var(--navy); }
+  .reviewer p { font-size:12px; color:var(--gray); margin:0; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0c1828;
+    color: rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 24px;
+    font-size:14px;
+  }
+  footer strong { color:white; }
+  footer a { color:var(--gold); text-decoration:none; }
+
+  /* ===== FLOAT WA ===== */
+  .float-wa {
+    position:fixed; bottom:24px; right:24px; z-index:999;
+    background:#25d366;
+    color:white;
+    width:58px; height:58px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px;
+    box-shadow:0 6px 24px rgba(37,211,102,0.5);
+    text-decoration:none;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+  @media(max-width:600px){
+    nav { flex-wrap:wrap; gap:12px; }
+    .nav-links { display:none; }
+    .hero { padding:40px 16px 60px; }
+    .hero-stats { gap:20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Float WhatsApp -->
+<a href="https://wa.me/918009272739?text=Hello%20Universal%20Laptop%20Clinic%2C%20I%20need%20help%20with%20my%20laptop" class="float-wa" title="Chat on WhatsApp">💬</a>
+
+<!-- Top Bar -->
+<header>
+  <div class="top-bar">
+    📍 Mirzapur, Uttar Pradesh &nbsp;|&nbsp; 
+    <a href="tel:+918009272739">📞 8009272739</a> &nbsp;|&nbsp; 
+    Mon–Sat: 10am–8pm &nbsp;|&nbsp; 
+    <a href="https://wa.me/918009272739">💬 WhatsApp करें</a>
+  </div>
+  <nav>
+    <div class="logo-area">
+      <div class="logo-img">
+        <!-- Laptop + Cross SVG Logo -->
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="44" height="28" rx="4" fill="#1a2d5a" stroke="#1e4aad" stroke-width="2"/>
+          <rect x="12" y="17" width="36" height="22" rx="2" fill="#d6e4ff"/>
+          <rect x="4" y="42" width="52" height="4" rx="2" fill="#1a2d5a"/>
+          <rect x="27" y="22" width="6" height="12" rx="1" fill="#e02020"/>
+          <rect x="24" y="25" width="12" height="6" rx="1" fill="#e02020"/>
+          <ellipse cx="30" cy="28" rx="16" ry="3" stroke="#1e4aad" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-name">
+        <h1>Universal Laptop Clinic</h1>
+        <p>Mirzapur, Uttar Pradesh</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+918009272739" class="cta-call">📞 Call Now</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">⭐ Mirzapur का No.1 Laptop Shop</div>
+  <h2>Laptop, PC & Computer की<br><span>हर Problem का Solution</span></h2>
+  <p class="sub">नया लैपटॉप खरीदना हो, पुराना बेचना हो, या repair करानी हो – सब कुछ एक ही जगह। आपके बजट में, आपकी भाषा में।</p>
+  <div class="hero-btns">
+    <a href="tel:+918009272739" class="btn-primary">📞 अभी कॉल करें</a>
+    <a href="https://wa.me/918009272739?text=Hello%20Universal%20Laptop%20Clinic%2C%20I%20need%20help%20with%20my%20laptop" class="btn-whatsapp">💬 WhatsApp करें</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">500+</div><div class="lbl">Happy Customers</div></div>
+    <div class="stat"><div class="num">5+</div><div class="lbl">Years Experience</div></div>
+    <div class="stat"><div class="num">100+</div><div class="lbl">Laptops in Stock</div></div>
+    <div class="stat"><div class="num">1hr</div><div class="lbl">Quick Service</div></div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>New & Refurbished Laptops</span>
+    <span>Laptop Repair & Service</span>
+    <span>PC Assembly & Desktop</span>
+    <span>Data Recovery</span>
+    <span>Virus Removal</span>
+    <span>Screen Replacement</span>
+    <span>Battery Replacement</span>
+    <span>Software Installation</span>
+    <span>Buy Old Laptops</span>
+    <span>Home Delivery Available</span>
+    <!-- Duplicate for infinite scroll -->
+    <span>New & Refurbished Laptops</span>
+    <span>Laptop Repair & Service</span>
+    <span>PC Assembly & Desktop</span>
+    <span>Data Recovery</span>
+    <span>Virus Removal</span>
+    <span>Screen Replacement</span>
+    <span>Battery Replacement</span>
+    <span>Software Installation</span>
+    <span>Buy Old Laptops</span>
+    <span>Home Delivery Available</span>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services">
+  <div class="section-head">
+    <div class="tag">Our Services</div>
+    <h2>हम क्या-क्या करते हैं?</h2>
+    <p>सभी प्रकार की laptop और computer सेवाएँ – तेज़, भरोसेमंद और सस्ते दाम पर</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Laptop Repair</h3>
+      <p>हर तरह की laptop की repair। Screen तोटी हो, keys काम न करे, या charging नहीं हो – सब ठीक करते हैं।</p>
+      <span class="service-price">Starting ₹299</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>PC / Desktop Assembly</h3>
+      <p>आपके बजट में best desktop PC बनाएं। Gaming, office या school – सबके लिए।</p>
+      <span class="service-price">Custom Quote</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦠</div>
+      <h3>Virus Removal</h3>
+      <p>Computer slow है? Virus, malware हटाना और system को fast बनाना हमारा काम है।</p>
+      <span class="service-price">Starting ₹199</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📀</div>
+      <h3>Data Recovery</h3>
+      <p>गलती से files delete हो गई? Hard drive खराब? हम data वापस लाने की कोशिश करते हैं।</p>
+      <span class="service-price">Call for Price</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖥️</div>
+      <h3>Screen Replacement</h3>
+      <p>Laptop या monitor की screen टूट गई? Original quality screen लगाते हैं।</p>
+      <span class="service-price">Starting ₹1,499</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔋</div>
+      <h3>Battery Replacement</h3>
+      <p>Battery जल्दी खत्म हो जाती है? Genuine battery लगाते हैं warranty के साथ।</p>
+      <span class="service-price">Starting ₹799</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <h3>Software Installation</h3>
+      <p>Windows, MS Office, Tally, Photoshop – सब install करते हैं। घर बैठे भी हो सकता है।</p>
+      <span class="service-price">Starting ₹199</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖨️</div>
+      <h3>Printer Service</h3>
+      <p>Printer repair, cartridge refill और maintenance – सभी brands के printer।</p>
+      <span class="service-price">Starting ₹249</span>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="products-bg">
+  <div class="section-head">
+    <div class="tag">Buy & Sell</div>
+    <h2>Laptop & Computer खरीदें</h2>
+    <p>नया और पुराना – दोनों available। EMI भी उपलब्ध है।</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="product-tag tag-new">✨ Brand New</span>
+      <div class="product-icon">💻</div>
+      <h3>New Laptops</h3>
+      <p>HP, Dell, Lenovo, Acer के नए laptops। Student, office और business सबके लिए options available।</p>
+      <div class="product-footer">
+        <div class="price-tag">₹25,000+<small>starting price</small></div>
+        <a href="https://wa.me/918009272739?text=I%20want%20to%20buy%20a%20New%20Laptop" class="btn-enquire">पूछें</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag tag-used">♻️ Refurbished</span>
+      <div class="product-icon">🖥️</div>
+      <h3>Used / Old Laptops</h3>
+      <p>Certified refurbished laptops – tested, cleaned और warranty के साथ। कम बजट में best option।</p>
+      <div class="product-footer">
+        <div class="price-tag">₹8,000+<small>starting price</small></div>
+        <a href="https://wa.me/918009272739?text=I%20want%20to%20buy%20a%20Used%20Laptop" class="btn-enquire">पूछें</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag tag-sale">💰 We Buy</span>
+      <div class="product-icon">🔄</div>
+      <h3>अपना पुराना Laptop बेचें</h3>
+      <p>पुराना laptop है? हम सही दाम देते हैं। तुरंत cash और doorstep pickup भी available।</p>
+      <div class="product-footer">
+        <div class="price-tag">Best Price<small>guaranteed</small></div>
+        <a href="https://wa.me/918009272739?text=I%20want%20to%20sell%20my%20old%20Laptop" class="btn-enquire">Sell Now</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag tag-new">🖥️ Desktop</span>
+      <div class="product-icon">🖥️</div>
+      <h3>Desktop / PC</h3>
+      <p>Custom assembled PCs और branded desktops। Gaming PC, office PC – सभी configurations।</p>
+      <div class="product-footer">
+        <div class="price-tag">₹15,000+<small>custom build</small></div>
+        <a href="https://wa.me/918009272739?text=I%20want%20to%20buy%20a%20Desktop%20PC" class="btn-enquire">पूछें</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag tag-new">🖨️ Printer</span>
+      <div class="product-icon">🖨️</div>
+      <h3>Printers & Accessories</h3>
+      <p>Inkjet, laser printers। Ink cartridges, USB cables, mouse, keyboard और सभी accessories।</p>
+      <div class="product-footer">
+        <div class="price-tag">₹2,500+<small>starting price</small></div>
+        <a href="https://wa.me/918009272739?text=I%20want%20to%20buy%20a%20Printer" class="btn-enquire">पूछें</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <span class="product-tag tag-used">🔌 Parts</span>
+      <div class="product-icon">🔩</div>
+      <h3>Spare Parts & Upgrades</h3>
+      <p>RAM upgrade, SSD, HDD, chargers, batteries, screens – सभी brands के parts मिलते हैं।</p>
+      <div class="product-footer">
+        <div class="price-tag">As per part<small>call to confirm</small></div>
+        <a href="https://wa.me/918009272739?text=I%20need%20laptop%20spare%20parts" class="btn-enquire">पूछें</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section>
+  <div class="section-head">
+    <div class="tag">Why Choose Us</div>
+    <h2>हमें क्यों चुनें?</h2>
+    <p>Mirzapur में सबसे भरोसेमंद laptop shop</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="icon">🏆</div>
+      <h3>5+ Years Experience</h3>
+      <p>सैकड़ों customers ने हम पर भरोसा किया है। हमारा काम बोलता है।</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">💰</div>
+      <h3>Best Price Guarantee</h3>
+      <p>Market में सबसे सस्ता। कहीं सस्ता मिले तो बताएं – हम उससे भी कम देंगे।</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">⚡</div>
+      <h3>Same Day Service</h3>
+      <p>ज़्यादातर repairs उसी दिन होती हैं। आपका काम रुकेगा नहीं।</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🛡️</div>
+      <h3>Warranty on Repairs</h3>
+      <p>हर repair पर warranty मिलती है। एक बार ठीक कराओ, बार-बार नहीं आना पड़ेगा।</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery-bg" style="padding:60px 24px;">
+  <div class="section-head">
+    <div class="tag">Our Workshop</div>
+    <h2>हमारी Shop & काम की झलक</h2>
+    <p>देखिए कैसे हम हर laptop को expert hands से ठीक करते हैं</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="/mnt/user-data/uploads/90106.jpg" alt="Expert technician repairing laptop at Universal Laptop Clinic Mirzapur">
+      <div class="gallery-caption"><span>🔧 Expert Repair Work</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="/mnt/user-data/uploads/90107.jpg" alt="Motherboard level repair using microscope">
+      <div class="gallery-caption"><span>🔬 Motherboard Level Repair</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="/mnt/user-data/uploads/90108.jpg" alt="Chip level repair specialist at work">
+      <div class="gallery-caption"><span>⚙️ Chip Level Specialist</span></div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:32px;">
+    <div style="display:inline-flex; align-items:center; gap:12px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:16px 28px;">
+      <span style="font-size:28px;">🔬</span>
+      <div style="text-align:left;">
+        <p style="color:white; font-weight:700; font-size:15px; font-family:'Baloo 2',cursive;">Microscope से Chip Level Repair</p>
+        <p style="color:rgba(255,255,255,0.6); font-size:13px;">Professional tools से motherboard तक की repair होती है यहाँ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="products-bg">
+  <div class="section-head">
+    <div class="tag">Reviews</div>
+    <h2>Customers क्या कहते हैं?</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="review-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>"मेरा laptop screen टूट गया था, इन्होंने 2 घंटे में नई screen लगा दी। बहुत अच्छा काम और सही दाम।"</p>
+      <div class="reviewer"><div class="avatar">R</div><div><h4>Rahul Gupta</h4><p>Mirzapur</p></div></div>
+    </div>
+    <div class="review-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>"पुराना laptop बेचा और नया लिया – दोनों में best deal मिली। बिना किसी झंझट के सब हो गया।"</p>
+      <div class="reviewer"><div class="avatar">P</div><div><h4>Priya Singh</h4><p>Vindhyachal</p></div></div>
+    </div>
+    <div class="review-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>"Virus की वजह से laptop बहुत slow था। इन्होंने clean करके बिल्कुल नया जैसा बना दिया। Highly recommended!"</p>
+      <div class="reviewer"><div class="avatar">A</div><div><h4>Amit Kumar</h4><p>Chunar</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QR / Payment -->
+<section class="qr-section">
+  <div class="section-head">
+    <div class="tag">Payment & Scan</div>
+    <h2>आसान Payment & Quick Contact</h2>
+    <p>QR scan करें और सीधे WhatsApp या payment पर पहुंचें</p>
+  </div>
+  <div class="qr-cards">
+    <div class="qr-card">
+      <h3>📱 WhatsApp QR</h3>
+      <div class="qr-placeholder">
+        <!-- WhatsApp QR using wa.me link -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="white">
+          <!-- QR-style decorative pattern representing WhatsApp -->
+          <rect x="10" y="10" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="15" y="15" width="15" height="15" rx="1" fill="#1a2d5a"/>
+          <rect x="65" y="10" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="70" y="15" width="15" height="15" rx="1" fill="#1a2d5a"/>
+          <rect x="10" y="65" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="15" y="70" width="15" height="15" rx="1" fill="#1a2d5a"/>
+          <!-- center dots -->
+          <rect x="42" y="10" width="6" height="6" fill="white"/>
+          <rect x="52" y="10" width="6" height="6" fill="white"/>
+          <rect x="42" y="20" width="6" height="6" fill="white"/>
+          <rect x="10" y="42" width="6" height="6" fill="white"/>
+          <rect x="10" y="52" width="6" height="6" fill="white"/>
+          <rect x="20" y="42" width="6" height="6" fill="white"/>
+          <rect x="42" y="42" width="18" height="18" rx="2" fill="#25d366"/>
+          <text x="50" y="55" text-anchor="middle" font-size="12" fill="white" font-weight="bold">WA</text>
+          <rect x="65" y="42" width="6" height="6" fill="white"/>
+          <rect x="75" y="42" width="6" height="6" fill="white"/>
+          <rect x="85" y="42" width="6" height="6" fill="white"/>
+          <rect x="65" y="52" width="6" height="6" fill="white"/>
+          <rect x="42" y="65" width="6" height="6" fill="white"/>
+          <rect x="52" y="65" width="6" height="6" fill="white"/>
+          <rect x="42" y="75" width="6" height="6" fill="white"/>
+          <rect x="52" y="75" width="6" height="6" fill="white"/>
+          <rect x="65" y="65" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="70" y="70" width="15" height="15" rx="1" fill="#1a2d5a"/>
+        </svg>
+      </div>
+      <p>Scan to chat on WhatsApp</p>
+      <a href="https://wa.me/918009272739" style="display:inline-block;margin-top:10px;background:#25d366;color:white;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">Open WhatsApp</a>
+    </div>
+    <div class="qr-card">
+      <h3>💳 UPI / GPay से Pay करें</h3>
+      <div style="width:160px;height:160px;margin:0 auto;border-radius:12px;overflow:hidden;border:2px solid #e8eef8;">
+        <img src="/mnt/user-data/uploads/163035.png" alt="GPay QR Code - Atul Mishra" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <p style="margin-top:10px;font-size:12px;color:#444;font-weight:600;">UPI ID:</p>
+      <p style="font-size:11px;color:#1a2d5a;font-weight:700;word-break:break-all;background:#f0f4ff;padding:6px 10px;border-radius:6px;margin-top:4px;">atulmishra7007522469atulmishra@oksbi</p>
+      <p style="font-size:11px;color:#999;margin-top:6px;">✅ GPay • PhonePe • Paytm • BHIM सभी accept</p>
+    </div>
+    <div class="qr-card">
+      <h3>📍 Location QR</h3>
+      <div class="qr-placeholder" style="background:#c0392b;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="15" y="15" width="15" height="15" rx="1" fill="#c0392b"/>
+          <rect x="65" y="10" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="70" y="15" width="15" height="15" rx="1" fill="#c0392b"/>
+          <rect x="10" y="65" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="15" y="70" width="15" height="15" rx="1" fill="#c0392b"/>
+          <rect x="42" y="10" width="6" height="6" fill="white"/>
+          <rect x="52" y="20" width="6" height="6" fill="white"/>
+          <rect x="10" y="42" width="6" height="6" fill="white"/>
+          <rect x="20" y="42" width="6" height="6" fill="white"/>
+          <rect x="42" y="42" width="18" height="18" rx="2" fill="white"/>
+          <text x="51" y="55" text-anchor="middle" font-size="16" fill="#c0392b">📍</text>
+          <rect x="65" y="52" width="6" height="6" fill="white"/>
+          <rect x="85" y="42" width="6" height="6" fill="white"/>
+          <rect x="42" y="65" width="6" height="6" fill="white"/>
+          <rect x="52" y="75" width="6" height="6" fill="white"/>
+          <rect x="65" y="65" width="25" height="25" rx="3" fill="white" opacity="0.9"/>
+          <rect x="70" y="70" width="15" height="15" rx="1" fill="#c0392b"/>
+        </svg>
+      </div>
+      <p>Scan to open in Google Maps</p>
+      <a href="https://maps.app.goo.gl/55n6upp98Fvdax7m6" style="display:inline-block;margin-top:10px;background:#c0392b;color:white;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">Open Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-bg">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>हमसे संपर्क करें</h2>
+      <div class="contact-item">
+        <div class="ci">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>Universal Laptop Clinic<br>Mirzapur, Uttar Pradesh</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci">📞</div>
+        <div>
+          <h4>Phone / WhatsApp</h4>
+          <a href="tel:+918009272739">+91 8009272739</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci">🕐</div>
+        <div>
+          <h4>Shop Hours</h4>
+          <p>Monday – Saturday<br>10:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci">💳</div>
+        <div>
+          <h4>Payment Accepted</h4>
+          <p>Cash • UPI • GPay • PhonePe • Paytm<br><small style="color:rgba(255,255,255,0.6);font-size:12px;">UPI: atulmishra7007522469atulmishra@oksbi</small></p>
+        </div>
+      </div>
+      <a href="https://wa.me/918009272739?text=Hello%20Universal%20Laptop%20Clinic%2C%20I%20need%20help" class="wa-big">
+        💬 WhatsApp पर Message करें
+      </a>
+      <a href="tel:+918009272739" class="call-big">
+        📞 अभी Call करें – 8009272739
+      </a>
+    </div>
+    <div>
+      <div class="map-container">
+        <iframe
+          src="https://maps.google.com/maps?q=Mirzapur,+Uttar+Pradesh&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p style="color:rgba(255,255,255,0.6);font-size:13px;margin-top:12px;text-align:center;">
+        📍 <a href="https://maps.app.goo.gl/55n6upp98Fvdax7m6" style="color:var(--gold);">Google Maps पर देखें →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p style="font-size:18px;margin-bottom:8px;">💻 <strong>Universal Laptop Clinic</strong></p>
+  <p>Mirzapur, Uttar Pradesh &nbsp;|&nbsp; 📞 <a href="tel:+918009272739">8009272739</a> &nbsp;|&nbsp; 💬 <a href="https://wa.me/918009272739">WhatsApp</a></p>
+  <p style="margin-top:12px;font-size:12px;">© 2025 Universal Laptop Clinic. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
